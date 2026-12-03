@@ -7,7 +7,7 @@ use isideload::{
         teams::DeveloperTeam,
     },
     sideload::{SideloaderBuilder, TeamSelection, builder::MaxCertsBehavior},
-    util::{callbacks::ExtensionsBehaviorCallbackBox, keyring_storage::KeyringStorage},
+    util::{callbacks::ExtensionsBehaviorCallbackBox, fs_storage::FsStorage},
 };
 use std::{env, path::PathBuf};
 
@@ -191,7 +191,7 @@ async fn main() {
     )
     .team_selection(TeamSelection::PromptOnce(team_selection_prompt))
     .max_certs_behavior(MaxCertsBehavior::Prompt(cert_selection_prompt))
-    .storage(Box::new(KeyringStorage::new("minimal".to_string())))
+    .storage(Box::new(FsStorage::new(std::path::PathBuf::from("./isideload-store"))))
     .machine_name("isideload-minimal".to_string())
     .build();
 
