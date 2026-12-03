@@ -109,6 +109,7 @@ async fn main() {
         .anisette_provider(
             RemoteV3AnisetteProvider::default()
                 .unwrap()
+                .set_storage(Box::new(FsStorage::new(std::path::PathBuf::from("./isideload-store"))))
                 .set_serial_number("2".to_string()),
         )
         .login(apple_password, get_2fa_code)
